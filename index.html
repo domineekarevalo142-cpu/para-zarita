@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Zara ❤️</title>
+    <style>
+        :root {
+            --rojo-san-valentin: #d32f2f;
+            --rosa-fuerte: #ff4d6d;
+            --rosa-suave: #fff0f3;
+            --blanco-papel: #ffffff;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--rosa-suave);
+            transition: background-color 1s ease;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive, sans-serif;
+        }
+
+        /* Cambio de fondo al abrir */
+        body:has(.contenedor-sobre:hover) {
+            background-color: #ffccd5;
+        }
+
+        .instruccion {
+            margin-bottom: 30px;
+            color: var(--rojo-san-valentin);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .contenedor-sobre {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--rosa-fuerte);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(211, 47, 47, 0.3);
+            z-index: 10;
+        }
+
+        /* Nombre de Zara en el sobre */
+        .nombre-sobre {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            z-index: 40;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .solapa {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--rojo-san-valentin);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 30;
+        }
+
+        .frente-sobre {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 110px solid var(--rosa-fuerte);
+            z-index: 25;
+        }
+
+        .carta {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 270px;
+            height: 180px;
+            background-color: var(--blanco-papel);
+            border-radius: 5px;
+            transition: transform 0.7s ease;
+            z-index: 15;
+            padding: 25px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .carta h2 { color: var(--rojo-san-valentin); margin: 0 0 10px 0; }
+        .carta p { color: #555; font-size: 16px; line-height: 1.4; }
+
+        /* Animaciones Hover */
+        .contenedor-sobre:hover .solapa {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .contenedor-sobre:hover .carta {
+            transform: translateY(-130px);
+        }
+
+        /* Corazones Voladores */
+        .corazon-vuelo {
+            position: absolute;
+            color: var(--rojo-san-valentin);
+            opacity: 0;
+            top: 50%;
+            left: 50%;
+            pointer-events: none;
+            font-size: 20px;
+        }
+
+        .contenedor-sobre:hover ~ .corazon-vuelo {
+            opacity: 1;
+            animation: volar 1.5s ease-out forwards;
+        }
+
+        @keyframes volar {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="instruccion">Para una persona especial... ✨</div>
+
+    <div class="contenedor-sobre" onmouseenter="playMusic()" onmouseleave="pauseMusic()">
+        <div class="nombre-sobre">ZARA</div>
+        <div class="solapa"></div>
+        <div class="frente-sobre"></div>
+        <div class="carta">
+            <h2>¡Para ti, Zara! ❤️</h2>
+            <p>
+                Eres luz, eres música <br>
+                y haces que todo sea mejor. <br>
+                <strong>¡Te quiero mucho!</strong>
+            </p>
+        </div>
+    </div>
+
+    <audio id="miMusica" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const musica = document.getElementById("miMusica");
+
+        function playMusic() {
+            musica.play();
+        }
+
+        function pauseMusic() {
+            musica.pause();
+            // musica.currentTime = 0; // Opcional: quita esto si quieres que siga donde quedó
+        }
+
+        // Generar 30 corazones voladores
+        for (let i = 0; i < 30; i++) {
+            const corazon = document.createElement('div');
+            corazon.className = 'corazon-vuelo';
+            corazon.innerHTML = '❤️';
+            
+            const x = (Math.random() - 0.5) * 600 + 'px';
+            const y = (Math.random() - 1) * 600 + 'px'; // Solo hacia arriba
+            const r = (Math.random() * 360) + 'deg';
+            
+            corazon.style.setProperty('--x', x);
+            corazon.style.setProperty('--y', y);
+            corazon.style.setProperty('--r', r);
+            corazon.style.animationDelay = Math.random() * 0.3 + 's';
+            
+            document.body.appendChild(corazon);
+        }
+    </script>
+
+</body>
+</html>
